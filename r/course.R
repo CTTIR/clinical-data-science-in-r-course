@@ -52,7 +52,7 @@ format_prop <- function(x, n, digits = 1) {
 # Area under the ROC curve via the rank (Mann-Whitney) formula; ties count one half
 auc_rank <- function(score, outcome) {
   r <- rank(score)
-  n1 <- sum(outcome == 1)
-  n0 <- sum(outcome == 0)
+  n1 <- as.double(sum(outcome == 1))
+  n0 <- as.double(sum(outcome == 0))
   (sum(r[outcome == 1]) - n1 * (n1 + 1) / 2) / (n1 * n0)
 }

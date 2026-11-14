@@ -1,0 +1,63 @@
+name: Fresh R labs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: labs-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  labs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      VECLIB_MAXIMUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
+        with:
+          r-version: '4.6.1'
+          use-public-rspm: true
+      - name: Verify direct lab dependencies are declared
+        run: Rscript --vanilla tests/lab-dependencies.R
+      - uses: r-lib/actions/setup-r-dependencies@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05
+        with:
+          packages: |
+            any::ggplot2
+            any::glmnet
+            any::dagitty
+            any::lme4
+            any::deSolve
+            any::simmer
+            any::mclust
+            any::scales
+          dependencies: 'NA'
+          install-quarto: false
+          install-pandoc: false
+          cache-version: clinical-labs-1
+      - name: Check helpers and run all six synthetic labs in fresh sessions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p lab-results
+          Rscript --vanilla tests/course-helpers.R > lab-results/helpers.log 2>&1
+          scripts=(r/w*.R)
+          test "${#scripts[@]}" -eq 6
+          for script in "${scripts[@]}"; do
+            name="$(basename "$script" .R)"
+            CDSR_OUTPUT="$PWD/lab-results/$name" Rscript --vanilla "$script" > "lab-results/$name.log" 2>&1
+          done
+          Rscript --vanilla -e 'sessionInfo()' > lab-results/session-info.log
+      - name: Preserve lab outputs and environment
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: fresh-lab-results
+          path: lab-results
+          if-no-files-found: error

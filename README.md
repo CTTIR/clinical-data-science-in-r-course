@@ -104,3 +104,16 @@ publishers.
 ## Citation
 
 > Heller, R. (2026). *Clinical Data Science in R · Course.* <https://cttir.github.io/clinical-data-science-in-r-course/>
+
+## Publication checks
+
+Pull requests render the student site and run the site and browser checks with read-only
+repository permissions. Only successful main-branch builds can deploy to GitHub Pages.
+Rendering uses the committed frozen R results; fresh lesson execution remains a separate
+qualification step. Instructor material must remain outside the published site.
+
+The separate **Fresh R labs** workflow runs all six synthetic R scripts in fresh
+sessions, checks their stated numerical targets and retains the generated outputs
+and R session information. It also checks AUC calculations against direct pair
+comparisons and counts above the 32-bit integer limit. These checks cover the
+teaching examples, not clinical model validation.

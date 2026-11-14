@@ -30,6 +30,19 @@ try {
  page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400) errors.push(`${r.status()} ${r.url()}`)});
  await page.goto(base);await page.evaluate(()=>document.fonts.ready);
  assert.equal(await page.locator('.hero h1').innerText(),'Clinical Data Science in R');
+ assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-dark')), 'Fresh visits use the configured dark theme');
+ await page.locator('.quarto-color-scheme-toggle').first().click();
+ assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-light')), 'Native toggle selects light');
+ await page.reload();
+ assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-light')), 'Explicit light preference survives reload');
+ await page.locator('.quarto-color-scheme-toggle').first().click();
+ await page.reload();
+ assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-dark')), 'Explicit dark preference survives reload');
+ await page.evaluate(()=>localStorage.setItem('quarto-color-scheme','dark'));
+ await page.reload();
+ assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-dark')), 'Legacy invalid sentinel returns to the configured theme');
+ assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('quarto-dark')), false, 'Theme classes belong to the body');
+
  assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).length),0);
  await page.screenshot({path:output+'/desktop-home.png',fullPage:true});
  await page.goto(base+'overview.html');
@@ -72,6 +85,36 @@ try {
  assert.equal(await page.locator('.navbar-toggler').getAttribute('aria-expanded'),'true');
  await page.locator('#navbarCollapse a[href$="overview.html"]').click();
  await page.locator('#tutorial-list .tutorial-card').first().waitFor({state:'visible'});
+ // Verify rendered text/background pairs, including mid-luminance topic colours.
+ for (const mode of ['light', 'dark']) {
+  await page.goto(base+'overview.html');
+  await page.waitForFunction(()=>document.querySelectorAll('.tutorial-card').length===22);
+  if (!await page.evaluate(m=>document.body.classList.contains('quarto-'+m), mode)) {
+   await page.locator('.quarto-color-scheme-toggle').first().click();
+  }
+  await page.waitForFunction(m=>document.body.classList.contains('quarto-'+m), mode);
+  const checkContrast = async selector => {
+   const pairs = await page.locator(selector).evaluateAll(elements=>elements.map(el=>{
+    const css=getComputedStyle(el);
+    return {label:el.textContent,foreground:css.color,background:css.backgroundColor};
+   }));
+   assert.ok(pairs.length>0, 'Expected visible topic labels');
+   const luminance = colour => {
+    const rgb=colour.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>v/255);
+    return rgb.map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4)
+      .reduce((sum,v,i)=>sum+v*[0.2126,0.7152,0.0722][i],0);
+   };
+   for (const pair of pairs) {
+    const values=[luminance(pair.foreground),luminance(pair.background)].sort((a,b)=>a-b);
+    const contrast=(values[1]+0.05)/(values[0]+0.05);
+    assert.ok(contrast>=4.5, `${mode}: ${pair.label} contrast ${contrast} is below 4.5`);
+   }
+  };
+  await checkContrast('.topic-pill');
+  await page.locator('#overview-search').fill('W');
+  await page.locator('.autocomplete-pill').first().waitFor({state:'visible'});
+  await checkContrast('.autocomplete-pill');
+ }
  assert.deepEqual(errors,[]);
  console.log('Browser checks passed: desktop/mobile, both themes, network, filters, URL restore, search, heatmap, navigation, no broken images or runtime errors.');
 }finally{await browser.close();if(server)await new Promise(r=>server.close(r));}
