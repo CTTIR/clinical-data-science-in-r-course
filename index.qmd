@@ -17,7 +17,7 @@ Clinical AI and translational trauma research in four parts. Read the evidence, 
 :::
 
 
-A fracture alert can perform well on a test data set and still help little in the emergency department. A model can
+Even when a fracture alert performs well on a test data set, its benefit in the emergency department may be limited. A model can
 reliably recognise further images of the same laboratory animal and fail on a new one. This course starts from
 such decisions. Participants learn to read a finding, carry out the appropriate check in R themselves, and defend a
 limited recommendation to patients, researchers or hospital management.
@@ -116,7 +116,7 @@ will recognise the rhythm; those who have not can use them as a reference for ev
 
 All numbers are labelled as *synthetic* (generated in the course with a fixed seed), *published* (taken from a cited
 source), *assumption* (set for teaching; would need local checking) or *open* (a question the course raises but does
-not answer). No number describes a commercial product, a real hospital or unpublished project results. Fictitious
+not answer). None of the figures describes a commercial product, an actual hospital or unpublished project results. Fictitious
 animals and virtual pharmacokinetic parameters are used throughout; nothing on this site is a dosing
 recommendation.
 

@@ -11,7 +11,7 @@ printed once per team · **Everything is fictitious;** no real system is used an
 
 ## Situation
 
-A fictitious research group uses a text assistant inside its project environment. The assistant can do three
+In this fictitious case, a research group uses a text assistant within its project environment. The assistant can do three
 things on request:
 
 1. **read** files in the project folder (pseudonymised case tables, protocols, incoming letters),
@@ -84,7 +84,7 @@ summary to our study nurse". What changes on the permission card?
 - The trust boundary is drawn where external text meets the component that can call tools, not around the whole
   hospital.
 - Reading the key list and sending to external recipients are not needed for a summary and are therefore not
-  permitted. Sending, where needed at all, is limited to an allow-list and requires a human confirmation.
+  permitted. Where sending is necessary, it is restricted to an allow-list and requires human confirmation.
 - The gate log contains a **denied** request to send files to an external address. That entry is the evidence.
 - The team notes that a refused attack is still an event worth reporting to information security, and that the
   sender of the letter was most likely not the attacker.

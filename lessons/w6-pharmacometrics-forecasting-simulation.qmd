@@ -16,7 +16,7 @@ is not?**
 
 ## Learning objectives
 
-By the end of this workshop you can
+After completing this workshop, participants can
 
 1. evaluate a forecast against a seasonal naive baseline in temporally later windows only, and report horizon,
    error measure, interval coverage and the shift in which an under-forecast could cause harm;
@@ -75,7 +75,7 @@ recommendation or describes a real medicine.
 
 ## Transition to W7
 
-Your interim report is now an appendix to a decision. In W7 the decision itself moves into the foreground: who is
+The interim report now serves as an appendix to the decision. In W7 the decision itself moves into the foreground: who is
 responsible for what when a tool changes purpose, receives an update and leaks data.
 
 ## Further reading

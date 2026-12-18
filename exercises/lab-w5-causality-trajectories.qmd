@@ -20,7 +20,7 @@ knitr::read_chunk("../r/w5-causality-trajectories.R")
 **Run time:** under 15 seconds
 :::
 
-The setting is a fictitious cohort of people with traumatic spinal cord injury. Every number on this page is
+The analysis concerns a fictitious cohort of people with traumatic spinal cord injury. Every number on this page is
 *synthetic* or a teaching *assumption*: the biomarker levels, the effect sizes and the reasons why samples are
 missing were chosen to make one methodological point at a time. None of them describes real patients, a real
 laboratory or a real intensive care unit.
@@ -111,8 +111,7 @@ causal structure, not from availability or *p*-values.
 complete lesion? The answer is to be reported as a difference in rise per week, with its uncertainty, the number
 of persons and a statement about missing samples.
 
-**Look at the data.** Forty persons (20 per group) are sampled on days 1, 3, 7, 14 and 28. Draw the trajectories
-before fitting any model: each line is one person.
+**Look at the data.** Forty persons (20 per group) are sampled on days 1, 3, 7, 14 and 28. Plot the trajectories before fitting a model. Each line represents one person.
 
 ```{r w5-trajectories}
 ```

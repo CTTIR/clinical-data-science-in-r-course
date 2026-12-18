@@ -15,7 +15,7 @@ mechanism or an artefact of the method?**
 
 ## Learning objectives
 
-By the end of this workshop you can
+After completing this workshop, participants can
 
 1. place injury severity, ICU admission, a biomarker and an outcome in a directed acyclic graph (DAG), state the
    causal or prognostic target, and justify how each adjustment variable is handled;
@@ -51,8 +51,7 @@ By the end of this workshop you can
 
 A fictitious cohort of people with traumatic spinal cord injury has repeated measurements of a trace-element
 biomarker during the first four weeks. Severely injured people are admitted to intensive care more often, and
-people with complete lesions miss the late measurement more often. Each of these facts can create a pattern that
-looks like biology. All values are *synthetic*.
+people with complete lesions miss the late measurement more often. Each of these circumstances can give rise to an apparently biological pattern. All values are *synthetic*.
 
 ## Materials
 

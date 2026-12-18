@@ -1,6 +1,6 @@
 # Examination blueprint (no items)
 
-The individual examination in unit 31 has 20 case-based single-best-answer questions in 25 minutes. This file maps
+The individual examination in unit 31 comprises 20 case-based single-best-answer questions to be completed in 25 minutes. This file maps
 each of the 20 slots to an area, a learning objective and the reasoning a good answer requires. **It contains no
 questions, options or answer keys.** Items are written, reviewed and stored in a private, access-controlled
 environment chosen by the course team; if no such environment exists, items are not written into any repository.
@@ -31,5 +31,5 @@ data protection 1, information security 2.
 | 19 | Information security | W7 | Choose a control with an observable test for integrity | Verify the running model version against approved versions |
 | 20 | Information security | W2/W7 | Recognise an indirect prompt injection and its control | Enforce permissions outside the assistant; least privilege |
 
-The public [self-test](../exercises/self-test.qmd) contains newly developed practice cases for the same areas. Items
-for the examination must be new and must not reuse the self-test cases.
+The public [self-test](../exercises/self-test.qmd) contains newly developed practice cases for the same areas. Examination items must be newly written and must not reuse cases from the
+self-test.

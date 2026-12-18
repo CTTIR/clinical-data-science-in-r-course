@@ -3,8 +3,8 @@ title: "Project brief and cases"
 description: "The group project that runs through all four parts: deliverables, milestones, six selectable cases with a minimum requirement each, and rules for data and tools."
 ---
 
-One project accompanies the whole course. Each group develops the same case from an evidence card in W2 to a
-defended recommendation in W8. The project is assessed with the [rubric](project-rubric.qmd) and counts 40% in runs
+Each group works on a single case throughout the course, from the evidence
+card in W2 to the defence of its recommendation in W8. The project is assessed with the [rubric](project-rubric.qmd) and counts 40% in runs
 of the course that are graded (proposal; the course team announces the conditions before the course starts).
 
 ## What you hand in
@@ -15,7 +15,7 @@ of the course that are graded (proposal; the course team announces the condition
 | **Model passport** | one page | Purpose, population, data unit, comparison, validation, uncertainty and limits. Template and worked example: [model passport](project-model-passport.qmd). |
 | **R script** | as needed | A commented script with a start command (for example `Rscript r/project.R`) that runs in a fresh R session and reproduces every number in the passport. |
 
-The scope allows one baseline and one meaningful counter-check. For a research case, a reasoned proposal for a
+The scope of the project allows for one baseline and one meaningful counter-check. For a research case, a reasoned proposal for a
 further experiment, or against one, is a complete result.
 
 ## Milestones

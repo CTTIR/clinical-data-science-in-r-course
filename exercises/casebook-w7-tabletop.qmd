@@ -18,8 +18,9 @@ need checking locally as *open*.
 
 ## How the exercise runs
 
-The course team acts as game master and keeps the **game clock**. At the start each team receives only the
-starting situation and the role sheets. Cards 1 to 3 are handed out at the start of units 26, 27 and 28. Every card
+The course team acts as game master and is responsible for the **game clock**.
+Initially, each team receives only the description of the starting situation
+and the role sheets. Cards 1 to 3 are handed out at the start of units 26, 27 and 28. Every card
 ends with a decision that must be written down with three entries: **what** is decided, **who** decides (role),
 and **when** (game clock time). A decision without a role and a time does not count.
 
@@ -61,7 +62,7 @@ The clinical lead of the emergency department proposes to use the same dashboard
 
 ## Role sheets
 
-Each person takes one role. Read only your own sheet first.
+Each participant assumes one role. Begin by reading only your own role sheet.
 
 ::: {.panel-tabset}
 

@@ -3,8 +3,9 @@ title: "Decision sheet"
 description: "A one-page decision sheet that turns the model passport into a recommendation with conditions, responsibilities and a review date, with guidance and example entries for the fracture-alert case."
 ---
 
-The model passport describes what the model can do. The decision sheet states what should happen now, for whom,
-under which conditions and who is responsible. Keep the two documents separate: a good model can still lead to the
+The model passport describes the capabilities of the model. The decision sheet
+specifies the action now recommended, the people concerned, the applicable
+conditions and the person responsible. Keep the two documents separate: a good model can still lead to the
 recommendation "not yet", and a modest model can be worth piloting under clear conditions.
 
 ## Template

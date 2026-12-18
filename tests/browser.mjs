@@ -25,22 +25,30 @@ await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
 const errors=[];
 try {
- const page=await browser.newPage({viewport:{width:1440,height:1000}});
+ const page=await browser.newPage({colorScheme:'dark',viewport:{width:1440,height:1000}});
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400) errors.push(`${r.status()} ${r.url()}`)});
+ const chooseMode = async mode => {
+   await page.locator('#dropdown-lightswitch').click();
+   await page.locator('[data-bs-theme-value="'+mode+'"]').click();
+   assert.equal(await page.locator('[data-bs-theme-value="'+mode+'"]').getAttribute('aria-pressed'),'true');
+ };
  await page.goto(base);await page.evaluate(()=>document.fonts.ready);
  assert.equal(await page.locator('.hero h1').innerText(),'Clinical Data Science in R');
- assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-dark')), 'Fresh visits use the configured dark theme');
- await page.locator('.quarto-color-scheme-toggle').first().click();
- assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-light')), 'Native toggle selects light');
+ assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-dark')), 'Auto follows the initial dark preference');
+ await chooseMode('auto');
+ await page.emulateMedia({colorScheme:'light'});
+ await page.waitForFunction(()=>document.body.classList.contains('quarto-light'));
+ await chooseMode('light');
+ assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-light')), 'Explicit toggle selects light');
  await page.reload();
  assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-light')), 'Explicit light preference survives reload');
- await page.locator('.quarto-color-scheme-toggle').first().click();
+ await chooseMode('dark');
  await page.reload();
  assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-dark')), 'Explicit dark preference survives reload');
  await page.evaluate(()=>localStorage.setItem('quarto-color-scheme','dark'));
  await page.reload();
- assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-dark')), 'Legacy invalid sentinel returns to the configured theme');
+ assert.ok(await page.locator('body').evaluate(el=>el.classList.contains('quarto-dark')), 'The explicit mode survives a stale sentinel');
  assert.equal(await page.evaluate(()=>document.documentElement.classList.contains('quarto-dark')), false, 'Theme classes belong to the body');
 
  assert.equal(await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>!i.complete||i.naturalWidth===0).length),0);
@@ -64,7 +72,7 @@ try {
  await page.locator('#heatmap-wrapper summary').click();
  await page.locator('#heatmap svg').waitFor({state:'visible'});
  await page.evaluate(()=>window.scrollTo(0,0));
- await page.locator('.quarto-color-scheme-toggle').first().click();
+ await chooseMode('light');
  await page.screenshot({path:output+'/desktop-network-alternate-theme.png',fullPage:true});
  await page.locator('.tutorial-card h3 a').first().click();
  assert.match(page.url(),/\/(lessons|exercises)\//);
@@ -90,7 +98,7 @@ try {
   await page.goto(base+'overview.html');
   await page.waitForFunction(()=>document.querySelectorAll('.tutorial-card').length===22);
   if (!await page.evaluate(m=>document.body.classList.contains('quarto-'+m), mode)) {
-   await page.locator('.quarto-color-scheme-toggle').first().click();
+   await chooseMode(mode);
   }
   await page.waitForFunction(m=>document.body.classList.contains('quarto-'+m), mode);
   const checkContrast = async selector => {

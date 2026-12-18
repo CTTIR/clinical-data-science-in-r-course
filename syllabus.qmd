@@ -5,8 +5,9 @@ description: "Learners, entry requirements, workload, the four parts with their 
 
 ## Intended learners
 
-Medical students, clinical researchers and doctoral researchers who want to judge data from clinical care and
-translational research and carry out their own analyses in R. Part I is the entry point; Parts III and IV deepen
+The course is intended for medical students, clinical researchers and doctoral
+researchers who wish to assess data from clinical care and translational
+research and perform their own analyses in R. Part I is the entry point; Parts III and IV deepen
 modelling and translation. Teaching teams can adopt single workshops, for example W3 on diagnostic accuracy or W7
 on data protection and security; the workshop identifiers W1–W8 and the unit numbers 01–32 stay citable.
 
@@ -100,8 +101,8 @@ this public repository; the [self-test](exercises/self-test.qmd) offers newly de
 
 ## Evaluation
 
-W1 and W8 address the same competence dimensions with two short cases of equal difficulty, developed for this
-course. The course team reports the share of correct denominators, recognised group leakage and reasoned incident
+In W1 and W8, the same competence dimensions are addressed using two short
+cases of equal difficulty developed for this course. The course team reports the share of correct denominators, recognised group leakage and reasoned incident
 decisions, alongside an anonymous self-assessment and open feedback
 ([evaluation form](exercises/project-colloquium.qmd#anonymous-course-evaluation)). A published scale for
 non-experts' AI literacy (SNAIL; Laupichler et al., 2023,

@@ -5,7 +5,7 @@ description: "Material for W8: the presentation brief, the critical perspectives
 
 ## Presentation brief (units 29 and 30)
 
-Each group has **ten minutes** to present and **four minutes** for questions. Use at most six slides or one printed
+Each group is allocated **ten minutes** for its presentation and **four minutes** for questions. Use at most six slides or one printed
 page per section.
 
 | Minutes | Content | The audience should be able to say afterwards … |
@@ -18,8 +18,7 @@ page per section.
 
 ## Critical perspectives
 
-Before unit 29 the course team draws which group holds which perspective for each presentation. Every project is
-questioned from at least four perspectives.
+Before unit 29 the course team draws which group holds which perspective for each presentation. For each project, questions are posed from at least four perspectives.
 
 | Perspective | Typical first question |
 |---|---|

@@ -10,7 +10,7 @@ source("../r/style.R")
 source("../r/course.R")
 ```
 
-The group project is assessed with the rubric below. The same rubric is used for feedback on the interim report
+The following rubric is used to assess the group project. The same rubric is used for feedback on the interim report
 in W6 and on the defence in W8, so you know at every point what is expected. Assessment and participation
 conditions for a particular run of the course are announced by the course team before the course starts.
 
@@ -53,8 +53,8 @@ $$
 \text{course percentage} = 0.6 \times \text{examination percentage} + 0.4 \times \text{project percentage}
 $$
 
-The split is a proposal; the course team states the conditions that apply before the course starts. Self-assessment
-and peer feedback serve as feedback only and never enter a grade.
+The split is a proposal; the course team states the conditions that apply before the course starts. Self-assessment and peer feedback are used for formative purposes only and
+never contribute to a grade.
 
 ## Worked example (fictitious)
 

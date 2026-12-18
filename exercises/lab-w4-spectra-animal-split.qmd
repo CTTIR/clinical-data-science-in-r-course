@@ -20,7 +20,7 @@ knitr::read_chunk("../r/w4-spectra-animal-split.R")
 **Run time:** under 10 seconds
 :::
 
-Everyone works through Parts A and B, the shared hyperspectral imaging lab. Part C offers two elective stations,
+All participants complete Parts A and B of the shared hyperspectral imaging lab. Part C offers two elective stations,
 gait and tissue; each group chooses one and presents its finding to a group from the other station in unit 16.
 Every part follows the same five steps: state the decision, look at the data, name the assumption, compute in R
 and write one sentence for the person who has to act.
@@ -135,8 +135,8 @@ time, using the same animal identifiers.
 **Report.** With spectra split at random, every fold shares animals with its training data and the model classifies
 `r knn_summary$correct_spectra[1]`/`r knn_summary$spectra[1]` spectra correctly. Leaving whole animals out, it
 manages `r knn_summary$correct_spectra[2]`/`r knn_summary$spectra[2]` spectra and a majority of spectra for
-`r knn_summary$animals_majority_correct[2]`/`r knn_summary$animals[2]` animals. The model has mostly learnt which
-animal a spectrum came from. Even the animal-wise result only supports a statement about **new animals of the same
+`r knn_summary$animals_majority_correct[2]`/`r knn_summary$animals[2]` animals. The model has primarily learnt to identify the animal from which a spectrum
+was obtained. Even the animal-wise result only supports a statement about **new animals of the same
 fictitious species under the same imaging set-up**; a statement about patients needs a new study in the target
 population.
 

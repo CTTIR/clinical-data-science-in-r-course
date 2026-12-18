@@ -16,7 +16,7 @@ we check next?**
 
 ## Learning objectives
 
-By the end of this workshop you can
+After completing this workshop, participants can
 
 1. defend a model and a recommendation in ten minutes and answer critical questions in four;
 2. take a critical perspective (clinic, patients, regulation, data protection, security, methods) on another
@@ -55,8 +55,8 @@ the critical perspectives, in an order drawn at the start.
 
 The examination covers all four parts with the distribution shown in the [syllabus](../syllabus.qmd#assessment).
 Questions are new cases; none of them is published. The [formative self-test](../exercises/self-test.qmd) shows
-the type of reasoning expected, with explained answers. Assessment and participation conditions for a particular
-run of the course are announced by the course team before the course starts.
+the type of reasoning expected, with explained answers. Before each course begins, the course team announces the applicable assessment
+and participation conditions.
 
 ### Review and short case B (unit 32)
 

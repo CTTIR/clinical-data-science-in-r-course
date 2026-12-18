@@ -17,7 +17,7 @@ fits a model, the team has to agree on what is being claimed, about whom, at wha
 
 ## Learning objectives
 
-By the end of this workshop you can
+After completing this workshop, participants can
 
 1. formulate a descriptive, a prognostic and a causal question about the same material and name the decision each
    one would support;
@@ -60,7 +60,7 @@ Everything in the case and in the tables is *synthetic*. Any similarity to a rea
 ### Entry self-assessment (unit 01, 5 minutes) {#self-assessment}
 
 Rate each statement from 1 (not at all) to 5 (fully), anonymously. You will see the same statements again in W8.
-The ratings are feedback for you and for the course team; they never count towards a grade.
+The ratings provide feedback to participants and the course team. They are never included in a grade.
 
 1. I can tell which number is the denominator of a percentage in a clinical study.
 2. I can explain why images from the same patient in training and test data are a problem.

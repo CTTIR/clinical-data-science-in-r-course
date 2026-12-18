@@ -20,7 +20,7 @@ pharmacokinetic parameters are virtual ·
 [`w6-mci-events.csv`](../data/w6-mci-events.csv) · **Run time:** under 10 seconds
 :::
 
-Every part of this lab follows the same five steps: state the decision, look at the data, name the assumption,
+The same five steps apply to each part of the lab: state the decision, look at the data, name the assumption,
 compute in R and write one sentence for the person who has to act. All numbers are *synthetic* or teaching
 *assumptions*. The pharmacokinetic example uses virtual parameters for one virtual individual; it names no drug and
 contains **no dosing recommendation**.
@@ -185,7 +185,7 @@ during a mass casualty incident (MCI).
 
 **Assumption.** Twelve casualties need surgery; they arrive on average every 15 minutes, and an operation lasts on
 average 90 minutes (log-normal, *assumption*). Theatres work first come, first served, without triage priorities.
-The model describes this scenario only; it is not a prediction for a real incident. Both capacity scenarios are run
+The model describes only this scenario. Its results do not constitute a prediction for an actual incident. Both capacity scenarios are run
 on **the same** 200 pre-generated sequences of arrival and operating times (common random numbers), so that any
 difference comes from capacity and not from chance.
 

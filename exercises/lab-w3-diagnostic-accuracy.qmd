@@ -19,7 +19,7 @@ knitr::read_chunk("../r/w3-diagnostic-accuracy.R")
 **Run time:** under 10 seconds
 :::
 
-Every part of this lab follows the same five steps: state the decision, look at the data, name the assumption,
+The same five steps apply to each part of the lab: state the decision, look at the data, name the assumption,
 compute in R and write one sentence for the person who has to act. All numbers are *synthetic* or teaching
 *assumptions*; none describes a commercial product or a real emergency department.
 
@@ -115,7 +115,7 @@ fractures or unnecessary extra imaging?
 #| fig-alt: "Calibration plot. Both models follow the diagonal for low predicted risks. In the highest risk group the baseline predicts about 56% but observes about 45%, so it overestimates risk there; the elastic net lies close to the diagonal. Confidence intervals are wide, about plus or minus 9 percentage points in the top group."
 ```
 
-A good AUC says that patients with fractures tend to receive higher scores. It does not say that a predicted risk of
+A good AUC indicates that patients with fractures tend to receive higher scores. It does not say that a predicted risk of
 50% means that half of these patients have a fracture. The calibration plot answers that second question.
 
 Now move the threshold. The shift size of 30 wrist examinations is an *assumption* used to translate rates into a

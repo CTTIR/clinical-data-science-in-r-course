@@ -17,7 +17,7 @@ on which legal basis, and by when?**
 
 ## Learning objectives
 
-By the end of this workshop you can
+After completing this workshop, participants can
 
 1. compare two intended purposes of the same software and derive roles and questions under the AI Act, the MDR and,
    where relevant, the IVDR, citing the primary source and marking what is a case assumption and what is *open*;
@@ -92,7 +92,7 @@ institution.
 All four are central here and are assessed separately in the project rubric.
 
 - **Ethics.** Who is affected by a wrong alert, a silent update and a leak, and what do they need to know?
-  The patient representative's text is part of the result.
+  The result includes the text provided by the patient representative.
 - **Regulation.** The change from purpose A to purpose B changes the regulatory question, not the code.
 - **Data protection.** Care and research are different purposes with different legal bases; notification and
   communication are different decisions.

@@ -35,14 +35,15 @@ knitr::read_chunk("../r/w3-diagnostic-accuracy.R")
 #| include: false
 ```
 
-A model passport is one page that lets a person outside the group judge what a model was built for, on which data
-it was tested and where its evidence ends. It travels with the model: every new version gets an updated passport.
+The one-page model passport enables a reader outside the group to assess the
+intended purpose of the model, the data used for testing and the limits of the
+available evidence. It travels with the model: every new version gets an updated passport.
 Every entry is either a fact with its source, a number with its denominator, or an *open* point together with the
 information that would close it.
 
 ## Template
 
-Copy the table into your project and fill in every row. Leave nothing blank: write *open* and what is missing.
+Copy the table into your project and complete every row. Where information is missing, enter *open* and specify what is missing.
 
 | Field | Entry |
 |---|---|

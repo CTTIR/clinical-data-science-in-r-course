@@ -15,7 +15,7 @@ threshold we choose?**
 
 ## Learning objectives
 
-By the end of this workshop you can
+After completing this workshop, participants can
 
 1. fill in a two-by-two table for 1,000 examinations from prevalence, sensitivity and specificity and compute the
    predictive values by hand and in R;
@@ -97,7 +97,7 @@ prediction models, PROBAST+AI for risk of bias and applicability, DECIDE-AI for 
 
 ## Transition to W4
 
-You now have a reproducible comparison table and an error pattern. W4 asks whether such a table measures what it
+At this stage, the results comprise a reproducible comparison table and an error pattern. W4 asks whether such a table measures what it
 claims to measure when images, animals and measurement devices are involved.
 
 ## Further reading

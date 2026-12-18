@@ -21,7 +21,7 @@ knitr::read_chunk("../r/w1-case-table.R")
 **Run time:** about 2 seconds
 :::
 
-This is the first R lab of the course. You need only four things: a table (`data.frame`), a count (`nrow()`,
+The first R lab of the course requires only four things: a table (`data.frame`), a count (`nrow()`,
 `length(unique())`), a selection with square brackets and one figure. Read each chunk, predict what it will print,
 then compare. Every part follows the same five steps: decision, look at the data, assumption, compute, report.
 
@@ -36,7 +36,7 @@ with the printed output on this page and a partner's computer; the paper version
 ## Part A · How many observations are in twelve rows? (unit 02) {#part-a}
 
 **Decision.** A study team wants to know how many patients with a wrist injury had a fracture read on imaging. The
-register export below has twelve rows. Before anyone computes a percentage, the team must agree on the denominator.
+register export below has twelve rows. The team must agree on the denominator before calculating any percentage.
 
 **Look at the data.** Count by hand first: how many people, how many images, how many readings? Write your three
 numbers down.

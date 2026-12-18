@@ -3,8 +3,8 @@ title: "Formative self-test"
 description: "Eleven newly developed practice cases across all four parts of the course, each with a single best answer and an explanation that opens on demand."
 ---
 
-These cases were written for practice. They are **not** questions from the course examination and do not count
-towards any grade. Each case has one best answer. Decide first, write down why, then open the explanation. If your
+The following cases are intended for practice. They are **not** taken from the
+course examination and do not contribute to any grade. Each case has one best answer. Select your answer and document your reasoning before opening the explanation. If your
 reason differs from the explanation, the reason matters more than the letter.
 
 All cases are fictitious; numbers are *synthetic* or *assumptions* unless a source is given.

@@ -16,7 +16,7 @@ description: "Workshop W2, teaching units 05–08: how generated text arises, ho
 
 ## Learning objectives
 
-By the end of this workshop you can
+After completing this workshop, participants can
 
 1. explain in your own words how a language model produces a fluent sentence that no source supports;
 2. trace a research claim from reference and DOI to the original passage and give a reasoned verdict;
@@ -124,7 +124,7 @@ Rewrite one of the stored answers for the patient. The card has four lines:
 
 ## Transition to W3
 
-Your case card and evidence card form the first project milestone. In W3 the claim on your evidence card becomes a
+The first project milestone comprises the case card and the evidence card. In W3 the claim on your evidence card becomes a
 number: what does an alert mean for the next patient, and how would you test it?
 
 ## Further reading

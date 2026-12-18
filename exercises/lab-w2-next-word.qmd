@@ -19,8 +19,8 @@ knitr::read_chunk("../r/w2-next-word.R")
 **Run time:** about 1 second · **No external AI account needed**
 :::
 
-Large language models are trained on enormous text collections with neural networks, not with a table of word
-pairs. The principle of generation is nevertheless the same: given the text so far, the model assigns a probability
+For large language models, training relies on neural networks and very large
+text collections rather than on a table of word pairs. The principle of generation is nevertheless the same: given the text so far, the model assigns a probability
 to every possible next piece of text (a *token*) and picks one. Nothing in this step checks whether the resulting
 sentence is true. This lab makes that principle visible with a model small enough to count by hand.
 
@@ -53,8 +53,8 @@ words that followed the current word.
 ## Part B · Temperature {#part-b}
 
 The *temperature* reshapes these probabilities before sampling. A low temperature makes the most frequent
-continuation even more likely; a high temperature gives rare continuations more chance. Temperature does not add
-knowledge; it only changes how often the model leaves the most frequent path.
+continuation even more likely; a high temperature gives rare continuations more chance. Temperature affects only how often the model departs from the most frequent
+path. It does not add knowledge.
 
 ```{r fig-w2-temperature}
 #| fig-cap: "Probability of the word that follows \"alert\" in the synthetic bigram model at three temperatures. Counts: can 3, suggests 2, does 1 (6 occurrences in 12 sentences)."

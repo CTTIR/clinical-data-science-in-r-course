@@ -15,7 +15,7 @@ and which measurement error could change the conclusion?**
 
 ## Learning objectives
 
-By the end of this workshop you can
+After completing this workshop, participants can
 
 1. build a simple spectral index from synthetic hyperspectral data, show which change of illumination it is robust
    to and propose a reference measurement;
@@ -85,8 +85,8 @@ second split you expect an empty intersection.
   Refinement; see [NC3Rs](https://nc3rs.org.uk/who-we-are/3rs)).
 - **Regulation.** A tool that is tested only on known animals has no evidence for a new species or for humans; a
   claim about patients needs a study in the target population.
-- **Data protection.** Gait videos and tissue images can identify people even without names. Units 15 and 16
-  separate what the research question needs from what is merely available.
+- **Data protection.** Gait videos and tissue images can identify people even without names. In units 15 and 16, distinguish between what is required to answer the
+research question and what is merely available.
 - **Security.** An export that leaves the protected environment is a copy; fewer and smaller exports mean fewer
   copies to protect.
 

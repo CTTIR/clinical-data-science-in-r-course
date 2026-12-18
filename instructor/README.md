@@ -1,8 +1,8 @@
 # Instructor notes · overview
 
 This folder is excluded from the rendered course website (`_quarto.yml` renders only `index.qmd`, `syllabus.qmd`,
-`lessons/` and `exercises/`). It is nevertheless **public** in the source repository. Exclusion from rendering is
-not access control.
+`lessons/` and `exercises/`). The folder remains **public** in the source repository. Excluding it from
+rendering does not restrict access.
 
 **No examination questions belong here.** The item pool for the individual examination in unit 31, the answer key
 and any real case material are kept in a separate, access-controlled environment chosen by the course team. This
@@ -37,7 +37,7 @@ test ! -e _site/instructor && echo "instructor notes not published"
 for f in r/w*.R; do Rscript "$f" || echo "FAILED: $f"; done
 ```
 
-Each lab script stops with an error if a target value is not met. After changing a script in `r/`, render the
+If a target value is not met, the corresponding lab script stops with an error. After changing a script in `r/`, render the
 corresponding lab explicitly (`quarto render exercises/lab-wN-….qmd`), because `freeze: auto` only watches the
 `.qmd` file.
 
