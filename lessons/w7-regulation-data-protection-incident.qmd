@@ -104,6 +104,25 @@ All four are central here and are assessed separately in the project rubric.
 Your regulatory note, data flow and control matrix complete the decision sheet of your project. In W8 you defend
 the whole package.
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Reconcile an incident timeline" appearance="simple" icon=false}
+In a tabletop exercise a synthetic dashboard export contains five entries. Three appear in a review log, four in an export manifest and two in both. The entries have stable identifiers. How many different entries are represented? What uncertainty belongs in the incident record?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Use the union of identifiers to remove overlap. Record when the two sources were captured, who holds them and which copies or recipients remain unverified. Separate evidence that an entry appeared in a manifest from evidence that someone accessed its contents. Assign a reviewer to resolve the outstanding access question.
+
+Check in R with `length(union(c(1,2,3),c(2,3,4,5)))`.
+
+The logs cover five distinct entries. This count cannot establish how many people viewed them.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B24 · Information security and recovery](https://cttir.github.io/clinical-data-science-in-r/chapters/b24-information-security-recovery.html#sec-b24-core)

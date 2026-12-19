@@ -92,6 +92,25 @@ and, where needed, a change request.
 The transfer task from unit 32 is yours. The [case atlas in B28](https://cttir.github.io/clinical-data-science-in-r/chapters/b28-case-atlas-glossary.html)
 helps you find the method that fits a new problem, starting from the decision rather than from the data type.
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Make a revision that a peer can verify" appearance="simple" icon=false}
+A team recommends continuing a synthetic demonstration because both versions record twelve errors among 100 cases. A peer learns that only seven errors occur on the same cases. How should the recommendation change before the final review? What comparison should the peer receive?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Keep the decision provisional until the team examines five newly incorrect cases and five corrected ones. Send the paired table, distinguish the error types and report which groups bear the new errors. Give the reviewer a date and a criterion for reconsidering the recommendation. Equal totals can hide a redistribution of harm.
+
+Check in R with `c(new_errors=12-7, corrected=12-7, different=2*(12-7))`.
+
+Ten cases change classification correctness. The paired review should account for all ten.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B19 · From one centre or species to the next](https://cttir.github.io/clinical-data-science-in-r/chapters/b19-transfer-across-centres-and-species.html)

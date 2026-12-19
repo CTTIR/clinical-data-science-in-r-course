@@ -95,6 +95,25 @@ research question and what is merely available.
 You now have a comparison table, an error pattern and a first model passport. In W5 the question shifts from
 "does it work?" to "why does the pattern arise, and which assumption matters most?"
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Audit the split before reading the accuracy" appearance="simple" icon=false}
+A synthetic gait study assigns clips from people P1, P2, P3 and P4 to training. Its test clips belong to P3, P4 and P5. Which part of the test set can address recognition of new people? What should the group do before comparing performance across camera settings?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Only P5 is absent from training. Rebuild the split at person level, then inspect camera and room distributions across partitions. Keep related clips together and report the number of distinct test people. One previously unseen individual offers little evidence about performance in a new population.
+
+Check in R with `setdiff(c("P3","P4","P5"),c("P1","P2","P3","P4"))`.
+
+The set difference contains P5 alone. Two of the three test identities also appear in training.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B11 · Measuring gait from video](https://cttir.github.io/clinical-data-science-in-r/chapters/b11-gait-from-video.html)

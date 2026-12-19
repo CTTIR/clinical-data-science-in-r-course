@@ -100,6 +100,25 @@ prediction models, PROBAST+AI for risk of bias and applicability, DECIDE-AI for 
 At this stage, the results comprise a reproducible comparison table and an error pattern. W4 asks whether such a table measures what it
 claims to measure when images, animals and measurement devices are involved.
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Carry a two-by-two table into a second setting" appearance="simple" icon=false}
+In two hypothetical cohorts of 1,000 people, a rule detects 80% of reference positives and flags 10% of reference negatives. The first cohort contains 200 positives and the second 50. Compare the fraction of alerts that are correct. What must a journal club check before assuming the rates transfer?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The first cohort produces 160 true alerts and 80 false alerts. The second produces 40 true alerts and 95 false alerts. Compare inclusion criteria, reference assessment and the timing of the alert across settings. Differences in case mix could change the assumed detection and false positive rates too.
+
+Check in R with `round(c(first=160/(160+80), second=40/(40+95)),3)`.
+
+The positive predictive values are about 0.667 and 0.296. These figures describe the hypothetical cohorts.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B05 · From baseline to learning model](https://cttir.github.io/clinical-data-science-in-r/chapters/b05-from-baseline-to-learning-model.html)

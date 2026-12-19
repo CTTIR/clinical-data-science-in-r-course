@@ -79,6 +79,25 @@ people with complete lesions miss the late measurement more often. Each of these
 You have a report with a baseline, a counter-check and a proposal for the next experiment. W6 moves from
 explanation to forecasting and simulation: which assumptions make a number good enough for planning?
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Separate change over time from changing membership" appearance="simple" icon=false}
+At baseline four synthetic participants have scores 2, 4, 8 and 10. Only the last two return and their scores are 9 and 11. Compare the difference in available means with the average change for returning participants. Which assumption about the others drives the interpretation?
+
+<details>
+<summary>Show the worked answer</summary>
+
+The baseline mean across all four people is six. The returning pair began at nine and ended at ten. The comparison of available means mixes individual change with the loss of the two lower baseline scores. State assumptions about their missing follow-up values and vary those assumptions in the sensitivity analysis.
+
+Check in R with `c(available = mean(c(9,11))-mean(c(2,4,8,10)), paired = mean(c(9,11)-c(8,10)))`.
+
+The available means differ by four points, while the two observed changes average one point.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B14 · Cluster, gradient or artefact](https://cttir.github.io/clinical-data-science-in-r/chapters/b14-cluster-gradient-artefact.html)

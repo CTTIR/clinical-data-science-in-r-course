@@ -97,6 +97,25 @@ levels criterion by criterion and agree on the reasons before scoring further pr
 - A control without a test ("we use encryption") stays at level 1 for information security.
 - A recommendation without a condition for stopping is at most level 2.
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Trace one revision through the scoring rule" appearance="simple" icon=false}
+A team improves its analysis and validation criterion from level 1 to level 2. Every other level stays fixed. The examination mark stays fixed as well. Find the change in project percentage points and in course percentage points under the proposed weighting.
+
+<details>
+<summary>Show the worked answer</summary>
+
+The analysis criterion carries 25 percentage points across three level increments. Moving up one level contributes one third of that weight to the project. Multiply by the project share of 0.40 for the course result. Keep full precision until the final rounding step.
+
+Check in R with `c(project = 25/3, course = .4*25/3)`.
+
+The increases are approximately 8.33 project points and 3.33 course points. Peer feedback remains formative.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)

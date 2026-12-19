@@ -104,6 +104,25 @@ The course team compares the anonymous answers to the two short cases from W1 an
 evaluation to revise the course. A difference between before and after does not show that the course caused it;
 that would need a suitable study design.
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Give the presenting team a question it can answer" appearance="simple" icon=false}
+A group says a gait measurement agrees with its reference on 96 of 100 clips. One person contributes 60 clips, all within tolerance. The question period lasts four minutes. Formulate one question about generalisation and show the arithmetic behind it.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Ask how many independent people contributed the other clips and how often the method met the agreed tolerance for each person. Removing the dominant contributor leaves 36 acceptable clips among 40. Put the request for a person-level table on the feedback card so the group can respond during revision.
+
+Check in R with `(96-60)/(100-60)`.
+
+The other clips show 90% agreement. Their pooled percentage still leaves the distribution across people open.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B28 · Case atlas, glossary and transfer](https://cttir.github.io/clinical-data-science-in-r/chapters/b28-case-atlas-glossary.html#sec-b28-core)

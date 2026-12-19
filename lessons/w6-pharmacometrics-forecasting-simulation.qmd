@@ -78,6 +78,25 @@ recommendation or describes a real medicine.
 The interim report now serves as an appendix to the decision. In W7 the decision itself moves into the foreground: who is
 responsible for what when a tool changes purpose, receives an update and leaks data.
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Find the shift where the forecast fails" appearance="simple" icon=false}
+For four consecutive simulated shifts a forecast predicts 8, 8, 8 and 8 arrivals. The observations are 6, 6, 6 and 14. Compare mean signed error with mean absolute error using observed minus forecast. What should the planning team examine next?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Three overpredictions of two cancel one underprediction of six. Inspect errors by shift type and compare the largest shortfalls with a simple baseline on future shifts. For a queue simulation, replay identical arrival sequences under competing plans and inspect the distribution of waiting times.
+
+Check in R with `c(signed=mean(c(6,6,6,14)-8), absolute=mean(abs(c(6,6,6,14)-8)))`.
+
+The signed average is zero and the mean absolute error is three arrivals. The last shift has a shortfall of six.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B16 · Bayes, small samples and the 3Rs](https://cttir.github.io/clinical-data-science-in-r/chapters/b16-bayes-small-samples-3rs.html)

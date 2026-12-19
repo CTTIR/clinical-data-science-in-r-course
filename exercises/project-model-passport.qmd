@@ -102,6 +102,25 @@ page is rendered.
 - **W8:** the passport is one of the three documents you defend; the rubric criterion "R analysis, validation and
   uncertainty" is scored mainly from it.
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Repair an incomplete passport entry" appearance="simple" icon=false}
+A separate synthetic evaluation states only “sensitivity 90%”. The test partition comprises 50 distinct people with one record each, including 20 reference positives. Eighteen of those trigger the alert. Neither the decision threshold nor the software version appears in the export. Which fields can you complete?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Record the unit, test size, 18 detected cases, two misses and the denominator of 20 reference positives. Include an uncertainty interval with its method. Mark the threshold and version as open and request the saved evaluation settings. The test size alone cannot identify the false alert count.
+
+Check in R with `round(binom.test(18,20)$conf.int,3)`.
+
+The exact 95% binomial interval is approximately 0.683 to 0.988 under the independent-observation assumption.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)

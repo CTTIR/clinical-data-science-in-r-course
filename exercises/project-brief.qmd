@@ -53,6 +53,25 @@ teaching data.
 - Every claim about a source needs the passage it rests on (see the evidence card in
   [W2](../lessons/w2-language-models-and-evidence.qmd)).
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Turn a project choice into a comparison" appearance="simple" icon=false}
+A group chooses the capacity case. It compares a two-theatre scenario on a quiet simulated day with three theatres on a busy simulated day. The group has 40 synthetic event schedules. How should it redesign the comparison? What should accompany a headline average saving?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Run both scenarios on every schedule, keeping arrivals and case durations paired. Calculate the difference in a prespecified waiting-time summary within each schedule. Report the distribution of these differences and identify who waits longest under each arrangement. Keep the standby cost visible in the decision.
+
+Check in R with `c(runs = 2*40, paired_differences = 40)`.
+
+The comparison uses 80 simulation runs and 40 paired schedule differences. The schedule supplies the replication.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)

@@ -40,6 +40,13 @@ jobs:
           test -f _site/lessons/w3-diagnostics-prediction-evidence.html
           test ! -e _site/instructor
           if grep -rl '?@sec\|?@tbl\|?@fig' _site --include=*.html; then exit 1; fi
+      - name: Apply verified reading images to the public site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          READING_IMAGES: ${{ secrets.CTTIR_READING_IMAGES_20261219 }}
+        run: |
+          python3 -m pip install --only-binary=:all: --disable-pip-version-check --target "$RUNNER_TEMP/reading-tools" lxml==6.0.2
+          PYTHONPATH="$RUNNER_TEMP/reading-tools" python3 .github/reading/publish.py _site
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         with:

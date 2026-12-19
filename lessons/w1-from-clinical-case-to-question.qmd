@@ -113,6 +113,25 @@ Keep your answer. The course team collects it anonymously and compares it with a
 The case card and the data dictionary are the first two parts of your project. In W2 you add an evidence card: a
 claim about your case, checked against its original source.
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Count the observations in a wrist-image exercise" appearance="simple" icon=false}
+A teaching file contains 24 fictitious people with one visit each. Each visit has two images, and three readers independently review each image. The question concerns the next person arriving for assessment. Which identifiers should stay together in a test split?
+
+<details>
+<summary>Show the worked answer</summary>
+
+Use a person identifier linking the visit, both images and all six readings. Allocate people before expanding the table into readings. Specify how the image-level results become a person-level decision and ensure that the reference outcome is defined for the same unit.
+
+Check in R with `c(people = 24, images = 24*2, readings = 24*2*3)`.
+
+The table contains 144 readings from 24 people. The number of readings cannot serve as the number of independent test people.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B01 · Clinical decisions and the translational chain](https://cttir.github.io/clinical-data-science-in-r/chapters/b01-clinical-decision.html)

@@ -34,6 +34,25 @@ recommendation "not yet", and a modest model can be worth piloting under clear c
   general statement?
 - Does the sheet say who can stop the tool, and on which observation?
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.practice-check data-exclude-editorial="true"}
+::: {.callout-tip title="Write a stop condition someone can apply" appearance="simple" icon=false}
+In a synthetic shadow exercise the team agrees to pause its demonstration when more than 15% of reviewed alerts are false within a week. This week 12 of 60 reviewed alerts are false. Draft the corresponding decision-sheet entry and explain what the denominator means.
+
+<details>
+<summary>Show the worked answer</summary>
+
+Pause the demonstration. The monitoring lead records the weekly count and version. The review group checks the labels and authorises any restart after repeating the agreed check. The denominator here is the set of reviewed alerts. Estimating the false positive rate would require the set of reference negatives.
+
+Check in R with `c(false_share = 12/60, pause = as.integer(12/60 > .15))`.
+
+The false share is 20% and the pause indicator is one. The 15% boundary belongs to this classroom exercise.
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core).
