@@ -12,6 +12,7 @@ from reading_text import extract
 
 HOST = re.compile(rb'(?:[\w.-]+\.)?met\.vgwort\.de', re.I)
 ADDRESS = re.compile(r'https://vg[a-z0-9]{1,10}\.met\.vgwort\.de/na/([a-f0-9]{32})')
+BODY = re.compile(rb'<body(?=[\s>])[^>]*>', re.I)
 MAIN = re.compile(rb'<main(?=[\s>])[^>]*>', re.I)
 BASE = 'https://cttir.github.io/clinical-data-science-in-r-course/'
 NOTICE = 'impressum.html'
@@ -101,11 +102,13 @@ def publish(folder, manifest, images):
         require(len(text) == record['characters'] and digest(text) == record['selection_sha256'],
                 'Selection mismatch for ' + rel)
         require(len(MAIN.findall(data)) == 1, 'Expected one main element')
-        pos = MAIN.search(data).end()
+        require(len(BODY.findall(data)) == 1, 'Expected one document body')
+        pos = BODY.search(data).end()
         require(re.fullmatch(r'[A-Za-z0-9._/-]+', rel), 'Unsafe reading path')
         tag = (
             '<noscript data-reading="' + url + '">'
             '<img src="' + image + '" width="1" height="1" alt="" loading="eager" '
+            'fetchpriority="high" style="position:absolute;top:0;left:0;pointer-events:none" '
             'referrerpolicy="strict-origin-when-cross-origin"></noscript>'
             '<script data-reading-load>(function(){'
             'var n=document.currentScript.previousElementSibling,t=document.createElement("template");'
@@ -116,7 +119,9 @@ def publish(folder, manifest, images):
         ).encode()
         out = data[:pos] + tag + data[pos:]
         doc = html.fromstring(out, parser=html.HTMLParser(encoding='UTF-8', no_network=True, huge_tree=True))
-        require(doc.xpath('//main/noscript[@data-reading]/img/@src') == [image] and len(HOST.findall(out)) == 1,
+        require(doc.xpath('//body/*[1][self::noscript][@data-reading]/img[@loading="eager"]'
+                          '[@fetchpriority="high"]/@src') == [image]
+                and len(HOST.findall(out)) == 1,
                 'Unexpected image placement for ' + rel)
         require(any(NOTICE in h for h in doc.xpath('//a/@href')), 'Missing privacy link on ' + rel)
         updates[rel] = out
