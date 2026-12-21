@@ -232,7 +232,7 @@
           "text": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap\" rel=\"stylesheet\">\n<script>\n  (function () {\n    try {\n      // Remove the old non-Quarto sentinel; the configured theme supplies the default.\n      if (localStorage.getItem('quarto-color-scheme') === 'dark') {\n        localStorage.removeItem('quarto-color-scheme');\n      }\n    } catch (e) {}\n  })();\n</script>"
         },
         {
-          "text": "<script defer data-domain=\"cttir.github.io/clinical-data-science-in-r-course\" src=\"https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js\"></script>"
+          "text": "<script defer data-domain=\"cttir.github.io/clinical-data-science-in-r-course\" src=\"https://analytics.hellebo.de/js/script.file-downloads.outbound-links.js\"></script>\n<script defer src=\"https://analytics.hellebo.de/reading/v1.js\" referrerpolicy=\"no-referrer\"></script>"
         }
       ]
     }
