@@ -123,6 +123,27 @@ The other clips show 90% agreement. Their pooled percentage still leaves the dis
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="When the mean hides a split decision" appearance="simple" icon=false}
+**Synthetic example.** Two review teams report an average usefulness score of three on a five-point scale. The first team received scores of 1, 1, 5 and 5. The second received four scores of 3. What should the presenter take back to each group?
+
+<details>
+<summary>Check the calculation</summary>
+
+Show the four ratings beside the mean. The first group split evenly between the extremes. Ask each side which decision the result would change and record both conditions. For the second group, ask what evidence would move one rating above three. Pooling the two groups would hide where disagreement occurred.
+
+```r
+x <- c(1,1,5,5)
+y <- rep(3,4)
+c(mean(x),mean(y),diff(range(x)),diff(range(y)))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B28 · Case atlas, glossary and transfer](https://cttir.github.io/clinical-data-science-in-r/chapters/b28-case-atlas-glossary.html#sec-b28-core)

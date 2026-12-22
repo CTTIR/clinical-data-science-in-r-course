@@ -119,6 +119,27 @@ The positive predictive values are about 0.667 and 0.296. These figures describe
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Audit a calibration claim across two groups" appearance="simple" icon=false}
+**Synthetic example.** A synthetic prediction tool assigns 10% risk to each of 100 cases in one group and to each of 100 in another. Four events occur in the first group and sixteen in the second. Does the overall average justify the same calibration statement for each group?
+
+<details>
+<summary>Check the calculation</summary>
+
+The tool predicts 20 events and observes 20 overall. Within groups, observed rates are 4% and 16%. Pooling cancels the opposing errors. Show counts and uncertainty by group before inferring a stable pattern. Because every prediction is identical, this exercise says nothing about calibration at risk levels other than 10%.
+
+```r
+observed <- c(4,16)
+n <- c(100,100)
+c(sum(.1*n),sum(observed),100*observed/n)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B05 · From baseline to learning model](https://cttir.github.io/clinical-data-science-in-r/chapters/b05-from-baseline-to-learning-model.html)

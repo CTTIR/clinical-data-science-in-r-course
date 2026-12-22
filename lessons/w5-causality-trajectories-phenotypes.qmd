@@ -98,6 +98,28 @@ The available means differ by four points, while the two observed changes averag
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Decide what a cluster label can establish" appearance="simple" icon=false}
+**Synthetic example.** In a synthetic marker study, five people receive cluster labels 1, 1, 2, 2 and 2. A second fit assigns 2, 2, 1, 1 and 1 in the same order. A researcher reports zero agreement. How can the group test that interpretation without choosing one fit as the standard?
+
+<details>
+<summary>Check the calculation</summary>
+
+Compare every pair of participants and ask whether they share a cluster in both fits. All ten pairs agree. Only the names of the groups changed. This check isolates label switching. It leaves open whether the observed division persists in an independent cohort or corresponds to a meaningful phenotype.
+
+```r
+a <- c(1,1,2,2,2)
+b <- 3-a
+z <- outer(a,a,"==")==outer(b,b,"==")
+c(sum(a==b),sum(z[upper.tri(z)]))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B14 · Cluster, gradient or artefact](https://cttir.github.io/clinical-data-science-in-r/chapters/b14-cluster-gradient-artefact.html)

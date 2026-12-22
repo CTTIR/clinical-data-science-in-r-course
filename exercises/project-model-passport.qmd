@@ -121,6 +121,28 @@ The exact 95% binomial interval is approximately 0.683 to 0.988 under the indepe
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Trace a model score back to its population" appearance="simple" icon=false}
+**Synthetic example.** An evaluation file lists 86 correct predictions among 100 scored examples. Twenty more eligible examples produced no prediction. A model passport describes the result as 86% correct across all eligible cases. Which two quantities would let a reader audit that claim?
+
+<details>
+<summary>Check the calculation</summary>
+
+Report prediction coverage as 100 out of 120 and accuracy among scored cases as 86 out of 100. Only 86 of the 120 cases received a correct prediction. Treating every missing prediction as an error is a separate scoring convention. Record that convention before comparing systems that abstain at different rates.
+
+```r
+eligible <- 120
+scored <- 100
+correct <- 86
+round(100*c(scored/eligible,correct/scored,correct/eligible),1)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)

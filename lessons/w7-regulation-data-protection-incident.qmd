@@ -123,6 +123,27 @@ The logs cover five distinct entries. This count cannot establish how many peopl
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Distinguish repeated events from people affected" appearance="simple" icon=false}
+**Synthetic example.** A fictional incident log lists five successful export events with case codes A, A, B, C and C. A sixth export attempt was refused and has code D. The log lacks a mapping from case codes to people. What can the team establish from these entries?
+
+<details>
+<summary>Check the calculation</summary>
+
+Five successful events involve three distinct case codes. Record the refused attempt separately. The number of people remains unknown because a person could have more than one case. Preserve the event identifiers, outcomes and times. Ask the designated data steward to establish the mapping before reporting any count of people affected.
+
+```r
+codes <- c("A","A","B","C","C","D")
+ok <- c(rep(TRUE,5),FALSE)
+c(sum(ok),length(unique(codes[ok])),sum(!ok))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B24 · Information security and recovery](https://cttir.github.io/clinical-data-science-in-r/chapters/b24-information-security-recovery.html#sec-b24-core)

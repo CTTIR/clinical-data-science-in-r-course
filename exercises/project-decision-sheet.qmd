@@ -53,6 +53,27 @@ The false share is 20% and the pause indicator is one. The 15% boundary belongs 
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Separate a missing check from a successful one" appearance="simple" icon=false}
+**Synthetic example.** A team reviews 40 records before a classroom demonstration. It can confirm the expected model version for 37. The remaining records lack a version label. The agreed rule requires a verified version on every record. How should the decision sheet describe the evidence?
+
+<details>
+<summary>Check the calculation</summary>
+
+Write that 37 of 40 versions were verified, with three unresolved. A missing label establishes neither a match nor a mismatch. Hold the demonstration under this rule. Assign the release lead to trace those records to the signed build and repeat the check. Preserve the original count so a reviewer can see what changed.
+
+```r
+n <- 40
+verified <- 37
+c(n-verified,100*verified/n,verified==n)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core).

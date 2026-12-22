@@ -114,6 +114,26 @@ The set difference contains P5 alone. Two of the three test identities also appe
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Test a measurement under a change of illumination" appearance="simple" icon=false}
+**Synthetic example.** A camera records intensity 80 in one band and 40 in another. The index is the difference divided by the sum. Compare doubling both readings with adding 20 to both. Which disturbance can this ratio remove in a linear, unsaturated sensor?
+
+<details>
+<summary>Check the calculation</summary>
+
+Doubling leaves the ratio at one third because both numerator and denominator double. Adding 20 leaves the difference at 40 but increases the sum to 160. The index falls to one quarter. Include a dark reference alongside the illumination check so that a shift in the baseline can be detected independently.
+
+```r
+index <- function(a,b) (a-b)/(a+b)
+round(c(index(80,40),index(160,80),index(100,60)),4)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B11 · Measuring gait from video](https://cttir.github.io/clinical-data-science-in-r/chapters/b11-gait-from-video.html)

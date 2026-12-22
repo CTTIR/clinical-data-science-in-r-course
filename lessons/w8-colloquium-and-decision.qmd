@@ -111,6 +111,27 @@ Ten cases change classification correctness. The paired review should account fo
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Compare answers without losing the denominator" appearance="simple" icon=false}
+**Synthetic example.** A workshop receives 18 entry responses and 16 exit responses. Fourteen participants submitted both using anonymous matching codes. Of those fourteen, eight answered one task correctly at entry and eleven at exit. Which improvement can the teaching team describe?
+
+<details>
+<summary>Check the calculation</summary>
+
+For the matched group the share correct rose from 57.1% to 78.6%, a difference of 21.4 percentage points before rounding. Report how many responses at each time could be paired. The net increase of three does not reveal who improved or who changed in the other direction. A paired table would show both movements.
+
+```r
+n <- 14
+counts <- c(8,11)
+round(100*c(counts,diff(counts))/n,1)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B19 · From one centre or species to the next](https://cttir.github.io/clinical-data-science-in-r/chapters/b19-transfer-across-centres-and-species.html)

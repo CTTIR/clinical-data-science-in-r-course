@@ -72,6 +72,27 @@ The comparison uses 80 simulation runs and 40 paired schedule differences. The s
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Plan a test set that answers the project question" appearance="simple" icon=false}
+**Synthetic example.** A video project has 120 clips from 20 participants, each contributing six clips. A team wants to estimate performance on new participants and reserves one quarter of them for testing. How many test clips and independent test participants will it have?
+
+<details>
+<summary>Check the calculation</summary>
+
+Set aside five participants and all 30 of their clips before any tuning. Keep the remaining 15 people for development. Report errors per held-out person alongside the clip totals. One test participant accounts for a fifth of the independent test group, so repeat the analysis with other prespecified groups before making a broad claim.
+
+```r
+people <- 20
+held <- people/4
+c(held,held*6,people-held,100/held)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)

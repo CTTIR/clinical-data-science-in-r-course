@@ -132,6 +132,28 @@ The table contains 144 readings from 24 people. The number of readings cannot se
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Reconstruct the information available at time zero" appearance="simple" icon=false}
+**Synthetic example.** A synthetic registry has 50 visits. A laboratory value appears for 48 visits in the final export, but only 31 values were already available when the first assessment began. Can the team use the final completeness percentage to describe a prediction made at that assessment?
+
+<details>
+<summary>Check the calculation</summary>
+
+The export is 96% complete. At the decision time only 62% of visits have a usable value. The later results could give the model information the assessor lacked. State the time origin on the case card, compare availability timestamps with that origin and retain a separate count of results that arrived too late.
+
+```r
+n <- 50
+final <- 48
+timely <- 31
+c(100*final/n,100*timely/n,final-timely)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B01 · Clinical decisions and the translational chain](https://cttir.github.io/clinical-data-science-in-r/chapters/b01-clinical-decision.html)

@@ -97,6 +97,27 @@ The signed average is zero and the mean absolute error is three arrivals. The la
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Why two queue designs should see the same arrivals" appearance="simple" icon=false}
+**Synthetic example.** Four simulated schedules give total waiting times of 11, 18, 12 and 23 hours under design A, and 9, 15, 11 and 21 under design B. Compare the observed variation in savings with the result of reading the B file in reverse order.
+
+<details>
+<summary>Check the calculation</summary>
+
+Matching schedules gives savings of 2, 3, 1 and 2 hours. Reversing the file preserves the mean but creates apparent losses and much larger gains. Record a schedule identifier in both outputs and join on it before estimating uncertainty. A matching row count alone cannot verify the pairing.
+
+```r
+a <- c(11,18,12,23)
+b <- c(9,15,11,21)
+c(mean(a-b),diff(range(a-b)),mean(a-rev(b)),diff(range(a-rev(b))))
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B16 · Bayes, small samples and the 3Rs](https://cttir.github.io/clinical-data-science-in-r/chapters/b16-bayes-small-samples-3rs.html)

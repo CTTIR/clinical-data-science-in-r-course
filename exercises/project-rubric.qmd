@@ -116,6 +116,26 @@ The increases are approximately 8.33 project points and 3.33 course points. Peer
 ::::
 :::::
 
+::::: {.content-hidden when-format="revealjs"}
+:::: {.worked-example data-exclude-editorial="true"}
+::: {.callout-note title="Locate the disagreement behind a shared grade" appearance="simple" icon=false}
+**Synthetic example.** Two reviewers give the same total score. For the criteria on data protection and information security, both weighted at 10%, the first awards levels 1 and 3. The second awards 2 and 2. What would be lost by reporting only the total?
+
+<details>
+<summary>Check the calculation</summary>
+
+Both pairs contribute 13.33 percentage points on the rubric. One reviewer sees a control tested against an alternative and only a general claim about the data flow. The other sees case evidence on both criteria. Ask for the passages justifying each level and record which evidence resolved the disagreement.
+
+```r
+levels <- rbind(c(1,3),c(2,2))
+round(rowSums(levels*10/3),2)
+```
+
+</details>
+:::
+::::
+:::::
+
 ## Further reading
 
 - [B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)
